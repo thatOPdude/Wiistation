@@ -1,44 +1,41 @@
 <div align="center">
 
-# GX Blue
+# Wiistation
 
-**An animated game browser for the original Nintendo Wii**
+**An animated game browser for the original Wii**<br>
+Formerly GX Blue · Based on USB Loader GX r1283
 
-[Download GX Blue 1.1](https://github.com/thatOPdude/GX-Blue/releases/download/v1.1.0/GX-Blue-1.1.zip) · [Icon guide](docs/HELP.md#icon-guide) � [Setup & help](docs/HELP.md#installation-and-removal) · [Build from source](docs/BUILD.md) · [Report a bug](https://github.com/thatOPdude/GX-Blue/issues/new/choose)
+[**Download Wiistation 1.2.1**](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1/Wiistation-1.2.1.zip) · [Setup & downloads](docs/SETUP.md) · [Every toolbar icon](docs/HELP.md#icon-guide) · [35 menu screenshots](docs/MENUS.md)
 
-![GX Blue in Dolphin with an illustrated demo cover, six titles and moving cyan waves](docs/waves.webp)
+![Wiistation startup and game browser captured in Dolphin](docs/preview.webp)
 
-*Dolphin capture with a test library. [View a still frame](docs/library.png) · [Watch the video](https://github.com/thatOPdude/GX-Blue/releases/download/v1.1.0/GX-Blue-Dolphin.mp4)*
+[Still image](docs/screens/library.png) · [Troubleshooting](docs/HELP.md#troubleshooting) · [Report a bug](https://github.com/thatOPdude/Wiistation/issues/new/choose)
 
 </div>
 
-GX Blue is a standalone Homebrew Channel app based on [USB Loader GX v4.0-r1283](https://github.com/wiidev/usbloadergx/tree/v4.0-r1283). Five layers of waves and drifting particles run on the Wii’s graphics hardware. A six-row list keeps the selected cover in view, with search, sorting and source filters along the top.
+> **Playing Wii games from SD? Keep [USB Loader GX r1283](https://github.com/wiidev/usbloadergx/releases/download/v4.0-r1283/usbloadergx_r1283.zip) installed.** Wiistation handles browsing and passes the selected game to the original loader. The two apps have separate folders.
 
-## Install in three steps
+## First launch
 
-1. Back up your SD card. Download **GX-Blue-1.1.zip** from [Releases](https://github.com/thatOPdude/GX-Blue/releases/latest). The green Code button downloads source files.
-2. Extract the ZIP at the card root. Check that you have **SD:/apps/gxblue/boot.dol** beside **icon.png** and **meta.xml**.
-3. Launch **GX Blue** from the Homebrew Channel. For SD-only use, press **A** during the USB countdown.
+1. Check the [requirements and download links](docs/SETUP.md#what-you-need). If USB Loader GX already plays your SD games, leave it in place.
+2. Extract the app ZIP. Copy the **wiistation** folder into **SD:/apps/** beside **usbloader_gx**. Leave the included metadata in place.
+3. Open **Homebrew Channel → Wiistation**. Press A or B to skip the intro. Select the gamepad to choose systems, then select a game and press Start.
 
-Keep the existing USB Loader GX folder. GX Blue uses its own settings and does not import your PIN or parental controls. Review those before sharing the console. This package assumes a Wii already set up for homebrew and your games. It includes no games, firmware, forwarder or system modifications.
+## Find your way around
 
-## A closer look
-
-| Startup · widescreen | Game list · 4:3 |
+| [Which games appear?](docs/MENUS.md#select-game-sources) | [Where are the settings?](docs/MENUS.md#global-settings) |
 | --- | --- |
-| ![GX Blue loading with USB countdown](docs/startup.png) | ![4:3 layout with animation disabled](docs/standard.png) |
+| ![Source checkboxes](docs/screens/sources.png) | ![Global settings](docs/screens/page1.png) |
+| The gamepad selects systems. The bottom label cycles through them. | Choose the toolbox at bottom left. Use the arrows for more pages. |
 
-- **Movement** — Switch the waves off in Settings → GUI Settings → GX Blue animation. The loading screen is still. Motion begins in the browser.
-- **Library** — Choose the gamepad icon for sources, the star for favorites and A–Z for sorting. List, grid, carousel and banner grid remain available subject to the original hardware requirements.
-- **Sound** — Navigation, confirmations, keyboard and back cues follow the SFX setting. The public build uses upstream sounds. [Use your own music or build a personal sound pack](docs/AUDIO.md).
-- **Storage** — The list can read covers from the original loader. Banners and the GameTDB database also have read fallbacks. New configuration stays separate by default.
+**Nine squares** open the cover grid. **Six squares** open channel banners. The [illustrated icon guide](docs/HELP.md#icon-guide) maps both rows from left to right, including the two disc controls.
 
-## Compatibility
+- [GameCube and Nintendont](docs/SETUP.md#gamecube) · [Moving from GX Blue](docs/SETUP.md#upgrading-from-gx-blue)
+- [Download covers](docs/MENUS.md#cover-download) · [Music and personal sound packs](docs/AUDIO.md) · [Build from source](docs/BUILD.md)
+- [Black screen after Start](docs/SETUP.md#black-screen-after-start) · [Release history](https://github.com/thatOPdude/Wiistation/releases)
 
-Developed for original Wii and tested in Dolphin 2506 with a synthetic library. The public 1.1 build reached the browser in Dolphin. Earlier layout tests covered both aspect ratios, grid, carousel and static mode. Real-device game launching, Nintendont, banner grid, network operations and every controller combination have not been verified for this release. Keep a working backup.
+## Compatibility and credits
 
-[Installation and removal](docs/HELP.md) · [Troubleshooting](docs/HELP.md#troubleshooting) · [Source and license notes](docs/BUILD.md)
+A user reported success on an original Wii with the personal test build. Dolphin testing covered menus and SD title selection with a synthetic library and an instrumented loader. The final public build uses upstream audio and a revised startup. Full game compatibility, USB launches, channel banners and GameCube playback remain unverified for this release. No games or system files are bundled.
 
-## Credits
-
-An unofficial fork by [thatOPdude](https://github.com/thatOPdude), built on work by the USB Loader GX team, blackb0x, Dimok and the contributors credited in the source. GX Blue changes are available under [GPL v3 or later](COPYING). Original files and bundled components retain their respective notices. See [upstream documentation](README.upstream.md) and [GPL v2](COPYING.GPL2). No affiliation with Nintendo or Sony.
+An unofficial fork by [thatOPdude](https://github.com/thatOPdude) based on [USB Loader GX](https://github.com/wiidev/usbloadergx/tree/v4.0-r1283). Thanks to blackb0x, Dimok and the original contributors. See [license and modification notes](docs/BUILD.md), [GPL v3](COPYING) and [GPL v2](COPYING.GPL2). Independent of Nintendo and Sony. The intro lettering is decorative. No registration claim is made for Wiistation.

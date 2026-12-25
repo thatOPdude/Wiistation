@@ -173,15 +173,42 @@ static float ramp(float x)
 	return x*x*(3.f-2.f*x);
 }
 
+// Fade across the emblem and initials, with an independent subtitle.
+static void DrawStartupTitle(GuiImageData *image, float seconds)
+{
+    const float scale = Settings.widescreen ? Settings.WSFactor : 1.f;
+    const float center = Settings.widescreen ? 472.f : 434.f;
+    GXTexObj logo;
+    GX_InitTexObj(&logo, image->GetImage(), image->GetWidth(), image->GetHeight(),
+                  GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GX_LoadTexObj(&logo,GX_TEXMAP0);
+    GX_LoadPosMtxImm(FSModelView2D,GX_PNMTX0);
+    for (int row=0;row<2;++row)
+    {
+        const float top = row ? 51.f : 0.f, bottom = row ? 80.f : 51.f;
+        GX_Begin(GX_TRIANGLESTRIP, GX_VTXFMT0, 82);
+        for(int i=0;i<=40;++i)
+        {
+            const float u=i/40.f;
+            const float delay = row ? 1.03f : u*.86f;
+            const float rise = ramp((seconds-2.34f-delay)/.68f);
+            const float fall = ramp((seconds-4.62f-(row?.39f:u*.65f))/.58f);
+            const u8 alpha = (u8)(255*rise*(1.f-fall));
+            float x = center+(u-.5f)*324.f*scale;
+            GX_Position3f32(x,211.f+top,0);GX_Color4u8(255,255,255,alpha);GX_TexCoord2f32(u,top/80.f);
+            GX_Position3f32(x,211.f+bottom,0);GX_Color4u8(255,255,255,alpha);GX_TexCoord2f32(u,bottom/80.f);
+        }
+        GX_End();
+    }
+}
+
 static void WiistationIntro()
 {
 	GuiImageData *markData = Resources::GetImageData("gxlogo.png");
 	GuiImageData *skyData = Resources::GetImageData("background.png");
 	if (markData && skyData && markData->GetImage() && skyData->GetImage())
 	{
-		GuiImage mark(markData), sky(skyData);
-		mark.SetWidescreen(Settings.widescreen);
-		mark.SetPosition(Settings.widescreen ? 358 : 332, 119);
+		GuiImage sky(skyData);
 		MusicPlayer::Instance();
 		const u64 start = gettime();
 		for (;;)
@@ -199,11 +226,10 @@ static void WiistationIntro()
 			const float rise = ramp(s/2.4f);
 			const float phase = Settings.BlueMotion ? (ticks_to_millisecs(gettime())%48000)*.000130899694f : 0;
 			sky.Draw();
-			Menu_DrawRectangle(0,0,640,480,(GXColor){0,1,9,(u8)((255-90*rise)*(1-mix))},1);
+			Menu_DrawRectangle(0,0,640,480,(GXColor){0,1,9,(u8)((255-72*rise*ramp((s-1.8f)/3.f))*(1-mix))},1);
 			GXBlue::blueSky(phase-.27f*(1-mix)*Settings.BlueMotion,
-				(int)(255*rise), Settings.BlueMotion ? 1.f-mix : 0.f);
-			mark.SetAlpha((int)(255*ramp((s-1.28f)/1.8f)*(1-ramp((s-4.55f)/1.4f))));
-			mark.Draw();
+				(int)((120+135*mix)*rise), Settings.BlueMotion ? 1.f-mix : 0.f);
+			DrawStartupTitle(markData,s);
 			Menu_Render();
 		}
 	}

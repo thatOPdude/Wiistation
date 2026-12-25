@@ -1,12 +1,14 @@
-# GX Blue help
+# Wiistation help
 
-[Download the latest release](https://github.com/thatOPdude/GX-Blue/releases/latest) · [Icon guide](#icon-guide) � [Install](#installation-and-removal) � [Troubleshooting](#troubleshooting) � [Back to the project](../README.md)
+[Download the latest release](https://github.com/thatOPdude/Wiistation/releases/latest) · [Icon guide](#icon-guide) · [Install](#installation-and-removal) · [Troubleshooting](#troubleshooting) · [Back to the project](../README.md)
+
+[Required downloads and first launch](SETUP.md) · [Menu screenshots](MENUS.md)
 
 ## Icon guide
 
 Start in **list view**. Point at a button and press **A**. With tooltips enabled, hold the pointer still over an icon to see its name. The numbers below count from the left on each row.
 
-![GX Blue list view showing both rows of controls](library.png)
+![Wiistation list view showing both rows of controls](library.png)
 
 **Which grid?** Nine squares show **box covers**. Six squares show **Wii channel banners**.<br>
 **Which disc?** The top-right disc opens the inserted game. The bottom-left disc starts installation.
@@ -33,11 +35,11 @@ Start in **list view**. Point at a button and press **A**. With tooltips enabled
 | --- | :---: | --- |
 | 1 | ![Disc at bottom left](../data/images/button_install.png) | **Install a game** — Start the process of copying a disc to storage. Check the destination and free space before confirming. |
 | 2 | <img src="../data/images/settings_button.png" alt="Toolbox" width="68"> | **Settings** — Open global options including animation, audio, paths and parental controls. |
-| 3 | ![SD card](../data/images/sdcard.png) | **SD mode** — Switch game storage between SD and USB. Confirming restarts GX Blue, resets the selected partition and disables NAND emulation mode. This switch requires running GX Blue from SD. |
+| 3 | ![SD card](../data/images/sdcard.png) | **SD mode** — Switch game storage between SD and USB. Confirming restarts Wiistation, resets the selected partition and disables NAND emulation mode. This switch requires running Wiistation from SD. |
 | 4 | ![House](../data/images/browser.png) | **Homebrew Launcher** — Browse other homebrew apps. Press the Wii Remote’s physical **HOME** button for the exit menu. |
 | 5 | **Clock** | Displays the time. Change its format or hide it in GUI Settings. |
 | 6 | <img src="../data/images/menu_button_custom.png" alt="All" width="68"> | **Quick source switch** — Cycle through **All → Wii → GC → CH → Emu → All**. GC is GameCube, CH is console channels and Emu is EmuNAND. **All** returns to your custom gamepad selection, so unchecked sources can still be hidden. |
-| 7 | ![Power symbol](../data/images/wiimote_poweroff.png) | **Power** — Open the shutdown choices. Choose Cancel to stay in GX Blue. |
+| 7 | ![Power symbol](../data/images/wiimote_poweroff.png) | **Power** — Open the shutdown choices. Choose Cancel to stay in Wiistation. |
 
 ### Where did the toolbar go?
 
@@ -54,26 +56,30 @@ In cover grid, carousel and channel grid, look **below the games**. The smaller 
 
 ## Installation and removal
 
-Use an SD card and console already set up for Wii homebrew. If you have an apps folder, copy just the gxblue folder inside it. Keep the original loader untouched.
+**SD Wii games require the separate [USB Loader GX r1283 download](SETUP.md#what-you-need).** Check [the complete folder layout](SETUP.md#installation) before starting.
+
+Use an SD card and console already set up for Wii homebrew. If you have an apps folder, copy just the wiistation folder inside it. Keep the original loader untouched.
 
     SD:/
       apps/
-        gxblue/
+        usbloader_gx/
+          boot.dol
+        wiistation/
           boot.dol
           icon.png
           meta.xml
           COPYING
           COPYING.GPL2
 
-**Upgrade** — Exit the app and back up the gxblue folder. Replace boot.dol and icon.png from the release. Keep your customized meta.xml for the current SD and IOS startup arguments unless a release specifically requires new metadata. The built-in loader updater is disabled. Separate database, language and utility updates retain upstream behavior.
+**Upgrade** — Exit the app and back up the wiistation folder. Replace boot.dol and icon.png from the release. Keep your customized meta.xml for the current SD and IOS startup arguments unless a release specifically requires new metadata. The built-in loader updater is disabled. Separate database, language and utility updates retain upstream behavior.
 
-**Remove** — Exit GX Blue and back up any covers or data you want to keep. Remove only apps/gxblue. Anything stored at a custom location outside that folder stays there.
+**Remove** — Exit Wiistation and back up any covers or data you want to keep. Remove only apps/wiistation. Anything stored at a custom location outside that folder stays there.
 
 ## Find your games
 
 Choose the gamepad in the top row to select Wii, GameCube, NAND or EmuNAND. Check the appropriate sources and press OK. The lower source control cycles views. Clear search, favorites and category filters when diagnosing an incomplete library.
 
-The default paths for configuration and new downloads are under apps/gxblue. The loader also checks the following stock locations on the same device for reads when local files are absent.
+The default paths for configuration and new downloads are under apps/wiistation. The loader also checks the following stock locations on the same device for reads when local files are absent.
 
 | Content | Stock fallback |
 | --- | --- |
@@ -87,15 +93,16 @@ Some other views and download checks use the configured paths directly. Shared c
 
 | Symptom | Check first |
 | --- | --- |
+| Black screen after Start | [Check the stock loader, SD mode and title](SETUP.md#black-screen-after-start). |
 | No Homebrew Channel entry | Check the folder tree above. Avoid nested apps folders and source archives. |
 | USB countdown with SD games | Press A during the countdown. Check SD mode in drive settings. Do not format a drive in response to an unexpected prompt. |
-| Games missing | Check the gamepad source filter, active search and storage paths. GX Blue starts with fresh configuration. |
-| Still background | Wait for the game browser, use the built-in theme and enable GX Blue animation in GUI Settings. |
+| Games missing | Check the gamepad source filter, active search and storage paths. Wiistation starts with fresh configuration. |
+| Still background | Wait for the game browser, use the built-in theme and enable Wiistation animation in GUI Settings. |
 | Pointer seems slightly high | The hand registers near its center. Aim the middle of the hand at small checkboxes. |
 | No sound | Check Music Volume and SFX Volume separately in Sound Settings. |
 | Banner grid unavailable | Keep the supplied HBC metadata and try list view. Banner grid depends on access to Wii resources. |
-| Problem after updating | Restore your saved gxblue folder or launch the original loader. |
+| Problem after updating | Restore your saved wiistation folder or launch the original loader. |
 
 ## Get help
 
-[Open a bug report](https://github.com/thatOPdude/GX-Blue/issues/new/choose) with your version, console or emulator, storage type, view and steps. A cropped photo can help with positioning. Leave out account details, keys, serial numbers, game files and private configuration.
+[Open a bug report](https://github.com/thatOPdude/Wiistation/issues/new/choose) with your version, console or emulator, storage type, view and steps. A cropped photo can help with positioning. Leave out account details, keys, serial numbers, game files and private configuration.
