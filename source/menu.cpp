@@ -251,10 +251,8 @@ int MainMenu(int menu)
 	btnSoundClick = new GuiSound(Resources::GetFile("button_click.ogg"), Resources::GetFileSize("button_click.ogg"), Settings.sfxvolume);
 	btnSoundClick2 = new GuiSound(Resources::GetFile("button_click2.ogg"), Resources::GetFileSize("button_click2.ogg"), Settings.sfxvolume);
 	btnSoundOver = new GuiSound(Resources::GetFile("button_over.ogg"), Resources::GetFileSize("button_over.ogg"), Settings.sfxvolume);
-	const char *bluengFile = Resources::GetFileSize("blueng.ogg") ? "blueng.ogg" : "menuout.ogg";
-	const char *blueokFile = Resources::GetFileSize("blueok.ogg") ? "blueok.ogg" : "button_click2.ogg";
-	blueNG = new GuiSound(Resources::GetFile(bluengFile), Resources::GetFileSize(bluengFile), Settings.sfxvolume);
-	blueOK = new GuiSound(Resources::GetFile(blueokFile), Resources::GetFileSize(blueokFile), Settings.sfxvolume);
+	blueNG = new GuiSound(Resources::GetFile("blueng.ogg"), Resources::GetFileSize("blueng.ogg"), Settings.sfxvolume);
+	blueOK = new GuiSound(Resources::GetFile("blueok.ogg"), Resources::GetFileSize("blueok.ogg"), Settings.sfxvolume);
 	homeout = new GuiSound(Resources::GetFile("menuout.ogg"), Resources::GetFileSize("menuout.ogg"), Settings.sfxvolume);
 
 	pointer[0] = new WiiPointer("player1_point.png");

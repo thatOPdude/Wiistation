@@ -5,7 +5,7 @@ rev_new=$(cat version.txt)
 rev_old=$(sed -n 2p ./source/version.h 2>/dev/null | cut -d '"' -f 2)
 
 # Retrieve git info
-git_new="e25c4f3"
+git_new=$(git rev-parse HEAD 2>/dev/null | head -c 7)
 [ -z "$git_new" ] && git_new="e25c4f3"
 commit_message=$(git show -s --format="%<(52,trunc)%s" HEAD 2>/dev/null | xargs echo -n)
 [ -z "$commit_message" ] && commit_message="unable to get the commit message"
@@ -35,9 +35,9 @@ cat <<EOF > ./HBC/meta.xml
 <app version="1">
 	<name>Wiistation</name>
 	<coder>USB Loader GX contributors / Wiistation fork</coder>
-	<version>1.2.1 (r$rev_new unofficial)</version>
+	<version>1.2.1 Personal (r$rev_new unofficial)</version>
 	<release_date>$rev_date</release_date>
-	<!-- SD mode is enabled for the Homebrew Channel. -->
+	<!-- to enable arguments change arguments to arguments -->
 	<arguments>
 		<arg>--ios=249</arg>
 		<arg>--bootios=58</arg>
@@ -49,7 +49,7 @@ cat <<EOF > ./HBC/meta.xml
 	<long_description>Wiistation is an unofficial animated fork of USB Loader GX. USB Loader GX allows you to install your games to a USB storage device or SD card. You can then boot your games faster, download and use cheats, or apply various patches.
 
 Home:
-https://github.com/thatOPdude/Wiistation
+https://github.com/wiidev/usbloadergx
 Manual updates only.</long_description>
 </app>
 EOF

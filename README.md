@@ -5,7 +5,7 @@
 **An animated game browser for the original Wii**<br>
 Formerly GX Blue · Based on USB Loader GX r1283
 
-[**Download Wiistation 1.2.1**](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1/Wiistation-1.2.1.zip) · [Setup & downloads](docs/SETUP.md) · [Every toolbar icon](docs/HELP.md#icon-guide) · [35 menu screenshots](docs/MENUS.md)
+[**Download Wiistation 1.2.1 with audio**](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1-audio/Wiistation-1.2.1-Audio.zip) · [Setup & downloads](docs/SETUP.md) · [Every toolbar icon](docs/HELP.md#icon-guide) · [35 menu screenshots](docs/MENUS.md)
 
 ![Wiistation startup and game browser captured in Dolphin](docs/preview.webp)
 
@@ -36,6 +36,6 @@ Formerly GX Blue · Based on USB Loader GX r1283
 
 ## Compatibility and credits
 
-A user reported success on an original Wii with the personal test build. Dolphin testing covered menus and SD title selection with a synthetic library and an instrumented loader. The final public build uses upstream audio and a revised startup. Full game compatibility, USB launches, channel banners and GameCube playback remain unverified for this release. No games or system files are bundled.
+A user reported success on an original Wii with the personal test build. Dolphin testing covered menus and SD title selection with a synthetic library and an instrumented loader. The audio edition includes the PS3 startup recording and interface sounds. It uses the original menu music after startup. The Homebrew Channel version field says “Personal” because this is the same package. Full game compatibility, USB launches, channel banners and GameCube playback remain unverified for this release. No games or system files are bundled.
 
 An unofficial fork by [thatOPdude](https://github.com/thatOPdude) based on [USB Loader GX](https://github.com/wiidev/usbloadergx/tree/v4.0-r1283). Thanks to blackb0x, Dimok and the original contributors. See [license and modification notes](docs/BUILD.md), [GPL v3](COPYING) and [GPL v2](COPYING.GPL2). Independent of Nintendo and Sony. The intro lettering is decorative. No registration claim is made for Wiistation.

@@ -27,3 +27,5 @@ Wiistation changes dated 2026-12-25 include native GX wave and particle renderin
 USB Loader GX by the USB Loader GX team, blackb0x, Dimok and other contributors. Original authors retain their rights. Original file notices, including permissive and GPL notices, are preserved. Wiistation original changes are provided under GNU GPL v3 or later, without warranty. See COPYING, COPYING.GPL2 and individual file headers. Upstream bundled libraries and binary inputs remain under their respective terms. Keep the matching source archive and notices with any copies. No games, console firmware, keys or emulator test fixtures are included.
 
 GX Blue 1.1 added selection and keyboard audio routing, response cues and optional startup audio. See [custom audio](AUDIO.md).
+
+The audio edition includes supplied PS3 sound recordings converted to OGG. The code license does not grant rights to third-party recordings. These recordings remain the property of their respective owners.

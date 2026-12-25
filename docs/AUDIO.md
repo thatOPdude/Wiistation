@@ -6,7 +6,7 @@ Place an MP3, OGG, WAV or AIF file on the SD card. Open Settings → Sound Setti
 
 ## Personal sound packs
 
-The release ships with the upstream sound library. To build a custom version, use a fresh source copy and audio you have permission to use. The helper below makes a separate working tree outside the checkout, leaving the original sounds intact. It requires Python 3 and FFmpeg with libvorbis.
+The audio edition includes the startup chime and menu cues. System NG covers errors. The background loop remains the original loader music. Set SFX Volume above zero to hear the startup and buttons. [Earlier build with upstream audio](https://github.com/thatOPdude/Wiistation/releases/tag/v1.2.1). To build a custom version, use a fresh source copy and audio you have permission to use. The helper below makes a separate working tree outside the checkout, leaving the original sounds intact. It requires Python 3 and FFmpeg with libvorbis.
 
     python tools/soundpack.py /path/to/my-clips /path/to/my-private-build
     cd /path/to/my-private-build

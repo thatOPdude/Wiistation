@@ -55,7 +55,7 @@ class MusicPlayer : public CThread, public sigslot::has_slots<>
 		bool PlayNext();
 		bool PlayPrevious();
 		bool PlayRandom();
-		void Pause() { if(IsStopped()) return; MainSound->Pause(); if (intro) intro->Stop(); Paused = true; }
+		void Pause() { if(IsStopped()) return; MainSound->Pause(); intro->Stop(); Paused = true; }
 		void Stop();
 		void SetLoop(u8 mode);
 		void SetVolume(int volume) { requestedVolume = volume; MainSound->SetVolume(introActive ? 0 : volume); }

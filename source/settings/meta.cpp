@@ -47,7 +47,7 @@ int editMetaArguments()
 		return 0;
 
 	app.child("name").text().set("Wiistation");
-	app.child("version").text().set("1.2.1 (r1283 unofficial)");
+	app.child("version").text().set("1.2 (r1283 unofficial)");
 	app.child("disabled_arguments").set_name("arguments");
 	pugi::xml_node arguments = app.child("arguments");
 	if (!arguments)

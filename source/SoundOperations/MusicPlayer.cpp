@@ -31,9 +31,9 @@ MusicPlayer::MusicPlayer()
 
 	Paused = false;
 	requestedVolume = Settings.volume;
-	intro = Resources::GetFileSize("blueintro.ogg") ? new GuiSound(Resources::GetFile("blueintro.ogg"), Resources::GetFileSize("blueintro.ogg"), Settings.sfxvolume) : NULL;
-	if (intro && Settings.sfxvolume) intro->Play();
-	introActive = intro && intro->IsPlaying();
+	intro = new GuiSound(Resources::GetFile("blueintro.ogg"), Resources::GetFileSize("blueintro.ogg"), Settings.sfxvolume);
+	if (Settings.sfxvolume) intro->Play();
+	introActive = intro->IsPlaying();
 	startThread();
 }
 
@@ -244,7 +244,7 @@ void MusicPlayer::Stop()
 {
 	Paused = false;
 	Stopped = true;
-	if (intro) intro->Stop();
+	intro->Stop();
 	MainSound->Stop();
 }
 

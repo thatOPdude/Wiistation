@@ -1,6 +1,6 @@
 # Set up Wiistation
 
-[Download Wiistation 1.2.1](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1/Wiistation-1.2.1.zip) · [Icon guide](HELP.md#icon-guide) · [Menu photos](MENUS.md) · [Troubleshooting](HELP.md#troubleshooting)
+[Download Wiistation 1.2.1 with audio](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1-audio/Wiistation-1.2.1-Audio.zip) · [Icon guide](HELP.md#icon-guide) · [Menu photos](MENUS.md) · [Troubleshooting](HELP.md#troubleshooting)
 
 ## What you need
 
@@ -12,7 +12,7 @@ These instructions target an original Wii. If a game already starts from SD in U
 | FAT32 SD card | Stores the apps and, in SD mode, the games | [Storage and game layout](https://wii.hacks.guide/wii-loaders.html) |
 | d2x cIOS | Wii game loading on original hardware | [Read the console-specific guide first](https://wii.hacks.guide/cios.html) · [Original Wii installer](https://oscwii.org/library/app/d2x-cios-installer) |
 | USB Loader GX r1283 | **Required for Wii games launched from SD** | [Download r1283 ZIP](https://github.com/wiidev/usbloadergx/releases/download/v4.0-r1283/usbloadergx_r1283.zip) · [Upstream release](https://github.com/wiidev/usbloadergx/releases/tag/v4.0-r1283) |
-| Wiistation | Animated browser and launcher | [App ZIP](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1/Wiistation-1.2.1.zip) |
+| Wiistation | Animated browser and launcher | [App ZIP](https://github.com/thatOPdude/Wiistation/releases/download/v1.2.1-audio/Wiistation-1.2.1-Audio.zip) |
 | Nintendont | Only for the GameCube setup below | [Instructions and files](https://github.com/FIX94/Nintendont) |
 
 Use the guide for your specific hardware before any system changes. Wii mini and Wii U vWii use different procedures. Wiistation does not install system software. GX Blue, a forwarder channel, Priiloader, Dolphin and a separate theme pack are not required to open the app.
