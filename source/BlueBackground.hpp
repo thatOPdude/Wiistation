@@ -15,7 +15,7 @@ inline void vertex(float x, float y, u8 a, bool core=false)
     GX_Color4u8(core ? 191 : 15, 249,255,a);
 }
 
-inline void blueSky(float t, int opacity)
+inline void blueSky(float t, int opacity, float opening=0.f)
 {
     GX_LoadProjectionMtx(FSProjection2D,GX_ORTHOGRAPHIC);
     GX_LoadPosMtxImm(FSModelView2D,GX_PNMTX0);
@@ -28,7 +28,7 @@ inline void blueSky(float t, int opacity)
         for(int i=0;i<=80;++i)
         {
             const float u=i/80.f;
-            y[i]=339+45*sinf(4.65f*u-.32f+.16f*k+.21f*sinf(t*2+k))
+            y[i]=339-opening*117+(45-23*opening)*sinf(4.65f*u-.32f+.16f*k+.21f*sinf(t*2+k))
                 +12*sinf(u*6+t*3+k*.65f)+6*cosf(u*9-t*2+k)+4*(k-2);
         }
         for(int band=0;band<3;++band)
@@ -51,7 +51,7 @@ inline void blueSky(float t, int opacity)
     for(int i=0;i<144;++i)
     {
         float p=i*2.39996f, x=(i*137%653)+10*sinf(t+p);
-        float y=343+56*sinf(x*.0073f)-((i*73)%119)+28*cosf(p+2*t);
+        float y=343-opening*117+56*sinf(x*.0073f)-((i*73)%119)+28*cosf(p+2*t);
         float r=i%11 ? .56f : 1.04f;
         u8 a=light*(128+100*sinf(4*t+p));
         vertex(x-r,y-r,a,true); vertex(x+r,y-r,a,true);

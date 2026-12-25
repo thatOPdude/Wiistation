@@ -151,7 +151,7 @@ GuiSettingsMenu::GuiSettingsMenu()
 	Options->SetName(Idx++, "%s", tr( "Disc Artwork Download" ));
 	Options->SetName(Idx++, "%s", tr( "Full Covers Download" ));
 	Options->SetName(Idx++, "%s", tr( "Cover Action" ));
-	Options->SetName(Idx++, "%s", "GX Blue animation");
+	Options->SetName(Idx++, "%s", "Wiistation animation");
 	Options->SetName(Idx++, "%s", tr( "Screensaver" ));
 	Options->SetName(Idx++, "%s", tr( "Remember Last Game" ));
 	Options->SetName(Idx++, "%s", tr( "Mark New Games" ));

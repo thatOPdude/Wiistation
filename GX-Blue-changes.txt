@@ -1,3 +1,5 @@
+Wiistation 1.2.1 changes the startup wordmark, visual transition, application path, Homebrew metadata and SD Wii image launch routing in GameBooter.cpp. Uses the separate stock loader for this mode.
+
 GX Blue, unofficial changes to r1283, 2026-12-25
 .github/workflows/main.yml
 .gitignore

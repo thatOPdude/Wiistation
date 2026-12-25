@@ -24,11 +24,7 @@ private:
 
 	bool drawCancel;
 
-	GuiImageData *GXImageData;
-	GuiImageData *sky;
-	GuiImage *background;
-	GuiImage *GXImage;
-	GuiText *titleTxt;
+	bool diagnostic = false;
 	GuiText *messageTxt;
 	GuiText *versionTxt;
 	GuiText *cancelTxt;

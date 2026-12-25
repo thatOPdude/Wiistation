@@ -5,7 +5,7 @@ rev_new=$(cat version.txt)
 rev_old=$(sed -n 2p ./source/version.h 2>/dev/null | cut -d '"' -f 2)
 
 # Retrieve git info
-git_new="e25c4f3" # base revision for reproducible GX Blue builds
+git_new="e25c4f3"
 [ -z "$git_new" ] && git_new="e25c4f3"
 commit_message=$(git show -s --format="%<(52,trunc)%s" HEAD 2>/dev/null | xargs echo -n)
 [ -z "$commit_message" ] && commit_message="unable to get the commit message"
@@ -33,23 +33,23 @@ rev_date=`date -u +%Y%m%d%H%M%S`
 cat <<EOF > ./HBC/meta.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <app version="1">
-	<name>GX Blue</name>
-	<coder>USB Loader GX contributors / GX Blue fork</coder>
-	<version>1.1 (r$rev_new unofficial)</version>
+	<name>Wiistation</name>
+	<coder>USB Loader GX contributors / Wiistation fork</coder>
+	<version>1.2.1 (r$rev_new unofficial)</version>
 	<release_date>$rev_date</release_date>
-	<!-- to enable arguments change disabled_arguments to arguments -->
-	<disabled_arguments>
+	<!-- SD mode is enabled for the Homebrew Channel. -->
+	<arguments>
 		<arg>--ios=249</arg>
 		<arg>--bootios=58</arg>
 		<arg>--usbport=0</arg>
-		<arg>--sdmode=0</arg>
-	</disabled_arguments>
+		<arg>--sdmode=1</arg>
+	</arguments>
 	<ahb_access/>
 	<short_description>Load games from a USB or SD card</short_description>
-	<long_description>GX Blue is an unofficial animated fork of USB Loader GX. USB Loader GX allows you to install your games to a USB storage device or SD card. You can then boot your games faster, download and use cheats, or apply various patches.
+	<long_description>Wiistation is an unofficial animated fork of USB Loader GX. USB Loader GX allows you to install your games to a USB storage device or SD card. You can then boot your games faster, download and use cheats, or apply various patches.
 
 Home:
-https://github.com/wiidev/usbloadergx
+https://github.com/thatOPdude/Wiistation
 Manual updates only.</long_description>
 </app>
 EOF

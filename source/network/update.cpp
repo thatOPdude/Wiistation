@@ -181,17 +181,17 @@ int UpdateCheats()
 	return (result ? filesize : -1);
 }
 
-// GX Blue does not accept upstream executable or metadata updates.
+// Wiistation does not accept upstream executable or metadata updates.
 int ApplicationDownload()
 {
-    WindowPrompt("GX Blue", "Install GX Blue releases manually in apps/gxblue.", tr("OK"));
+    WindowPrompt("Wiistation", "Install Wiistation releases manually in apps/wiistation.", tr("OK"));
     return 0;
 }
 
 int UpdateNintendont()
 {
 	// Do not let a misconfigured updater target either loader.
-    if (strcasestr(Settings.NINLoaderPath, "gxblue") ||
+    if (strcasestr(Settings.NINLoaderPath, "wiistation") ||
         strcasestr(Settings.NINLoaderPath, "usbloader_gx") ||
         strstr(Settings.NINLoaderPath, ".."))
         return -1;

@@ -164,9 +164,57 @@ void ExitGUIThreads()
 /****************************************************************************
  * MainMenu
  ***************************************************************************/
+// Wiistation: run before the GUI thread owns GX. The intro audio starts once
+// through MusicPlayer and continues over the transition to the browser.
+static float ramp(float x)
+{
+	if(x<=0) return 0;
+	if(x>=1) return 1;
+	return x*x*(3.f-2.f*x);
+}
+
+static void WiistationIntro()
+{
+	GuiImageData *markData = Resources::GetImageData("gxlogo.png");
+	GuiImageData *skyData = Resources::GetImageData("background.png");
+	if (markData && skyData && markData->GetImage() && skyData->GetImage())
+	{
+		GuiImage mark(markData), sky(skyData);
+		mark.SetWidescreen(Settings.widescreen);
+		mark.SetPosition(Settings.widescreen ? 358 : 332, 119);
+		MusicPlayer::Instance();
+		const u64 start = gettime();
+		for (;;)
+		{
+			const float s = ticks_to_millisecs(gettime()-start)*.001f;
+			if (s >= 6.85f) break;
+			UpdatePads();
+			bool skip = false;
+			for (int i=0; i<4; i++)
+				if ((userInput[i].wpad.btns_d & (WPAD_BUTTON_A|WPAD_BUTTON_B|WPAD_CLASSIC_BUTTON_A|WPAD_CLASSIC_BUTTON_B)) ||
+					(userInput[i].pad.btns_d & (PAD_BUTTON_A|PAD_BUTTON_B))) skip = true;
+			if (skip && s>.35f) break;
+
+			const float mix = ramp((s-4.65f)/2.2f);
+			const float rise = ramp(s/2.4f);
+			const float phase = Settings.BlueMotion ? (ticks_to_millisecs(gettime())%48000)*.000130899694f : 0;
+			sky.Draw();
+			Menu_DrawRectangle(0,0,640,480,(GXColor){0,1,9,(u8)((255-90*rise)*(1-mix))},1);
+			GXBlue::blueSky(phase-.27f*(1-mix)*Settings.BlueMotion,
+				(int)(255*rise), Settings.BlueMotion ? 1.f-mix : 0.f);
+			mark.SetAlpha((int)(255*ramp((s-1.28f)/1.8f)*(1-ramp((s-4.55f)/1.4f))));
+			mark.Draw();
+			Menu_Render();
+		}
+	}
+	delete markData;
+	delete skyData;
+}
+
 int MainMenu(int menu)
 {
 	currentMenu = menu;
+	WiistationIntro();
 
 	InitNetworkThread();
 

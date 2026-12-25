@@ -52,6 +52,7 @@
 #include "memory/memory.h"
 #include "utils/StringTools.h"
 #include "homebrewboot/BootHomebrew.h"
+#include "prompts/PromptWindows.h"
 #include "GameBooter.hpp"
 #include "NandEmu.h"
 #include "SavePath.h"
@@ -277,6 +278,44 @@ int GameBooter::BootGame(struct discHdr *gameHdr, const s8 useOcarina)
 	if (!gameHdr)
 		return -1;
 
+
+    // SD Wii images only. Hand off to the separate stock r1283 installation.
+    if (gameHdr->type == TYPE_GAME_WII_IMG && Settings.SDMode && !isWiiVC)
+    {
+        const char *path = "sd:/apps/usbloader_gx/boot.dol";
+        char id[7] = {};
+        memcpy(id, gameHdr->id, 6);
+        FILE *fp = fopen(path, "rb");
+        if (!fp || strlen(id) != 6)
+        {
+            if (fp) fclose(fp);
+            WindowPrompt("Wiistation", "Check the game ID and SD installation of USB Loader GX.", "OK");
+            return -1;
+        }
+        fseek(fp, 0, SEEK_END);
+        long len = ftell(fp);
+        rewind(fp);
+        u8 *data = len > 0x108 && len < 0xF00000 ? (u8*)malloc(len) : NULL;
+        bool valid = data && fread(data, 1, len, fp) == (size_t)len &&
+                     !memcmp(data + 0x104, "_arg", 4);
+        fclose(fp);
+        if (!valid)
+        {
+            free(data);
+            WindowPrompt("Wiistation", "Cannot load USB Loader GX with game arguments.", "OK");
+            return -1;
+        }
+        FreeHomebrewBuffer();
+        CopyHomebrewMemory(data, 0, len);
+        free(data);
+        AddBootArgument(path);
+        AddBootArgument("--ios=249");
+        AddBootArgument("--bootios=58");
+        AddBootArgument("--usbport=0");
+        AddBootArgument("--sdmode=1");
+        AddBootArgument(id);
+        return BootHomebrewFromMem();
+    }
 	ocarinaAnswer = useOcarina;
 	struct discHdr gameHeader;
 	memcpy(&gameHeader, gameHdr, sizeof(struct discHdr));

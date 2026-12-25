@@ -1,4 +1,4 @@
-name: Build GX Blue
+name: Build Wiistation
 
 on:
   workflow_dispatch:
@@ -35,11 +35,11 @@ jobs:
       - name: Configure Git
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
 
-      - name: Compile GX Blue
+      - name: Compile Wiistation
         run: make release -j2
 
       - name: Check package inputs
         run: |
           test -s boot.dol
           test -s HBC/icon.png
-          grep -q '<name>GX Blue</name>' HBC/meta.xml
+          grep -q '<name>Wiistation</name>' HBC/meta.xml

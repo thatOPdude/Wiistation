@@ -44,7 +44,7 @@ void UpdateSM::SetOptionNames()
 {
 	int Idx = 0;
 
-	Options->SetName(Idx++, "%s", "GX Blue (manual updates)");
+	Options->SetName(Idx++, "%s", "Wiistation (manual updates)");
 	Options->SetName(Idx++, "%s", tr("Update Language Files"));
 	Options->SetName(Idx++, "%s", tr("Update Cheat Files"));
 	Options->SetName(Idx++, "%s", tr("Update Cover Files"));

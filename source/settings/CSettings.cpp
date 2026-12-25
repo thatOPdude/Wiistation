@@ -44,7 +44,7 @@ CSettings::CSettings()
 {
 	CONF_Init();
 	strcpy(BootDevice, "sd:");
-	snprintf(ConfigPath, sizeof(ConfigPath), "%s/apps/gxblue/", BootDevice);
+	snprintf(ConfigPath, sizeof(ConfigPath), "%s/apps/wiistation/", BootDevice);
 	this->SetDefault();
 	FirstTimeRun = true;
 }
@@ -1583,16 +1583,16 @@ bool CSettings::FindConfig()
 	char CheckDevice[73];
 	for (int i = SD; i < MAXDEVICES; ++i)
 	{
-		// Check if the config file is in the gxblue folder
+		// Check if the config file is in the wiistation folder
 		snprintf(CheckDevice, sizeof(CheckDevice), "%s:", DeviceName[i]);
-		snprintf(CheckPath, sizeof(CheckPath), "%s/apps/gxblue/GXGlobal.cfg", CheckDevice);
+		snprintf(CheckPath, sizeof(CheckPath), "%s/apps/wiistation/GXGlobal.cfg", CheckDevice);
 
 		FILE *fp = fopen(CheckPath, "ab+");
 		if (fp)
 		{
 			fclose(fp);
 			strlcpy(BootDevice, CheckDevice, sizeof(BootDevice));
-			snprintf(ConfigPath, sizeof(ConfigPath), "%s/apps/gxblue/", BootDevice);
+			snprintf(ConfigPath, sizeof(ConfigPath), "%s/apps/wiistation/", BootDevice);
 			return true;
 		}
 	}

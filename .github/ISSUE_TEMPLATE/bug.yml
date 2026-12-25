@@ -1,12 +1,12 @@
 name: Bug report
-description: Report a reproducible issue in GX Blue
+description: Report a reproducible issue in Wiistation
 title: "[Bug] "
 body:
   - type: input
     id: version
     attributes:
-      label: GX Blue version
-      placeholder: "1.1"
+      label: Wiistation version
+      placeholder: "1.2.1"
     validations:
       required: true
   - type: textarea

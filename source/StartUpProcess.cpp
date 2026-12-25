@@ -1,6 +1,5 @@
 #include <unistd.h>
 #include "StartUpProcess.h"
-#include "BlueBackground.hpp"
 #include "GUI/gui.h"
 #include "video.h"
 #include "audio.h"
@@ -36,21 +35,9 @@ StartUpProcess::StartUpProcess()
 	//! Load default font for the next text outputs
 	Theme::LoadFont("");
 
-	sky = Resources::GetImageData("background.png");
-	background = new BlueBackground(sky, false);
-
-	GXImageData = Resources::GetImageData("gxlogo.png");
-	GXImage = new GuiImage(GXImageData);
-	GXImage->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
-	GXImage->SetPosition(screenwidth / 2, screenheight / 2 - 50);
-
-	titleTxt = new GuiText("Loading...", 24, (GXColor){255, 255, 255, 255});
-	titleTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
-	titleTxt->SetPosition(screenwidth / 2, screenheight / 2 + 30);
-
 	messageTxt = new GuiText(" ", 22, (GXColor){255, 255, 255, 255});
 	messageTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
-	messageTxt->SetPosition(screenwidth / 2, screenheight / 2 + 60);
+	messageTxt->SetPosition(screenwidth / 2, screenheight / 2 + 78);
 
 	versionTxt = new GuiText(" ", 18, (GXColor){255, 255, 255, 255});
 	versionTxt->SetAlignment(ALIGN_LEFT, ALIGN_BOTTOM);
@@ -70,7 +57,7 @@ StartUpProcess::StartUpProcess()
 	else
 		cancelTxt = new GuiText("Press B to cancel", 22, (GXColor){255, 255, 255, 255});
 	cancelTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
-	cancelTxt->SetPosition(screenwidth / 2, screenheight / 2 + 180);
+	cancelTxt->SetPosition(screenwidth / 2, screenheight / 2 + 128);
 
 	trigB = new GuiTrigger;
 	trigB->SetButtonOnlyTrigger(-1, WPAD_BUTTON_B | WPAD_CLASSIC_BUTTON_B, PAD_BUTTON_B);
@@ -90,11 +77,6 @@ StartUpProcess::StartUpProcess()
 
 StartUpProcess::~StartUpProcess()
 {
-	delete background;
-	delete sky;
-	delete GXImageData;
-	delete GXImage;
-	delete titleTxt;
 	delete messageTxt;
 	delete versionTxt;
 	delete cancelTxt;
@@ -185,10 +167,12 @@ void StartUpProcess::SetTextf(const char *format, ...)
 	va_start(va, format);
 	if ((vasprintf(&tmp, format, va) >= 0) && tmp)
 	{
-		TextFade(-40);
+		if (diagnostic || drawCancel) TextFade(-40);
 		gprintf(tmp);
+		diagnostic = strstr(tmp,"Failed") || strstr(tmp,"Error") || strstr(tmp,"Install the");
 		messageTxt->SetText(tmp);
-		TextFade(40);
+		if (diagnostic || drawCancel) TextFade(40);
+		else { messageTxt->SetAlpha(255); Draw(); }
 	}
 	va_end(va);
 
@@ -260,10 +244,10 @@ int StartUpProcess::Run(int argc, char *argv[])
 		if (strncmp(argv[0], "usb", 3) == 0)
 		{
 			snprintf(Settings.BootDevice, sizeof(Settings.BootDevice), "usb1:");
-			snprintf(Settings.ConfigPath, sizeof(Settings.ConfigPath), "usb1:/apps/gxblue/");
+			snprintf(Settings.ConfigPath, sizeof(Settings.ConfigPath), "usb1:/apps/wiistation/");
 		}
 		else if (strncmp(argv[0], "sd", 2) == 0)
-			snprintf(Settings.ConfigPath, sizeof(Settings.ConfigPath), "sd:/apps/gxblue/");
+			snprintf(Settings.ConfigPath, sizeof(Settings.ConfigPath), "sd:/apps/wiistation/");
 		gprintf("Loader path: %s\n", Settings.ConfigPath);
 	}
 	// Priiloader breaks updates and passes outdated meta.xml info
@@ -529,11 +513,10 @@ int StartUpProcess::FinalizeExecute()
 
 void StartUpProcess::Draw()
 {
-	background->Draw();
-	GXImage->Draw();
-	titleTxt->Draw();
-	messageTxt->Draw();
-	versionTxt->Draw();
+	// Keep drive prompts and diagnostic text available before IOS/audio are ready.
+	Menu_DrawRectangle(0,0,640,480,(GXColor){0,2,9,255},1);
+	if (drawCancel || diagnostic) messageTxt->Draw();
+	if (drawCancel) versionTxt->Draw();
 	if (drawCancel)
 		cancelTxt->Draw();
 	Menu_Render();
