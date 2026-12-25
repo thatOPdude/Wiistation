@@ -1,6 +1,56 @@
 # GX Blue help
 
-[Download the latest release](https://github.com/thatOPdude/GX-Blue/releases/latest) · [Back to the project](../README.md)
+[Download the latest release](https://github.com/thatOPdude/GX-Blue/releases/latest) · [Icon guide](#icon-guide) � [Install](#installation-and-removal) � [Troubleshooting](#troubleshooting) � [Back to the project](../README.md)
+
+## Icon guide
+
+Start in **list view**. Point at a button and press **A**. With tooltips enabled, hold the pointer still over an icon to see its name. The numbers below count from the left on each row.
+
+![GX Blue list view showing both rows of controls](library.png)
+
+**Which grid?** Nine squares show **box covers**. Six squares show **Wii channel banners**.<br>
+**Which disc?** The top-right disc opens the inserted game. The bottom-left disc starts installation.
+
+### Top row · left to right
+
+| # | Icon | What happens when you press A |
+| --- | :---: | --- |
+| 1 | ![Star](../data/images/favIcon.png) | **Favorites** — Show only your favorite games. Press again to show the rest. |
+| 2 | ![Magnifying glass](../data/images/searchIcon.png) | **Search** — Open the on-screen keyboard and filter titles as you type. Clear the text to show all matches again. |
+| 3 | ![A to Z](../data/images/abcIcon.png) | **Sort** — Each press cycles through alphabetical order, favorite rank, most played and number of players. The icon changes to a star, # or P. The star in this third slot sorts games. The first star filters them. |
+| 4 | ![Three lines with dots](../data/images/arrangeList_gray.png) | **Change view** — The three lines show that list view is active. Press to advance to cover grid. In other views this control moves down beside the clock. |
+| 5 | ![Nine squares](../data/images/arrangeGrid_gray.png) | **Cover grid · 3 × 3** — Browse rows of game boxes. Choose this for cover artwork. |
+| 6 | ![Overlapping rectangles](../data/images/arrangeCarousel_gray.png) | **Carousel** — Browse a curved row of covers with one game in front. |
+| 7 | ![Six squares](../data/images/arrangeBannerGrid_gray.png) | **Channel grid · 3 × 2** — Browse Wii Menu-style banner tiles. This view needs access to Wii system resources. |
+| 8 | ![Gamepad](../data/images/loader_mode.png) | **Select Game Sources** — Check any combination of Wii games, GameCube games, NAND channels or EmuNAND channels, then choose **OK**. NAND means channels on the console. EmuNAND means channels in an emulated storage folder. |
+| 9 | ![Checkbox](../data/images/category.png) | **Categories** — Filter by game categories. Use the gamepad to choose systems instead. |
+| 10 | ![Padlock](../data/images/lock.png) | **Parental lock** — Lock or unlock restricted loader features. Unlocking may require your password. |
+| 11 | ![Disc at top right](../data/images/dvd.png) | **Open inserted disc** — Read the disc in the Wii drive and open the game. For installation use the other disc at the bottom left. |
+
+### Bottom row · left to right
+
+| # | Icon | What happens when you press A |
+| --- | :---: | --- |
+| 1 | ![Disc at bottom left](../data/images/button_install.png) | **Install a game** — Start the process of copying a disc to storage. Check the destination and free space before confirming. |
+| 2 | <img src="../data/images/settings_button.png" alt="Toolbox" width="68"> | **Settings** — Open global options including animation, audio, paths and parental controls. |
+| 3 | ![SD card](../data/images/sdcard.png) | **SD mode** — Switch game storage between SD and USB. Confirming restarts GX Blue, resets the selected partition and disables NAND emulation mode. This switch requires running GX Blue from SD. |
+| 4 | ![House](../data/images/browser.png) | **Homebrew Launcher** — Browse other homebrew apps. Press the Wii Remote’s physical **HOME** button for the exit menu. |
+| 5 | **Clock** | Displays the time. Change its format or hide it in GUI Settings. |
+| 6 | <img src="../data/images/menu_button_custom.png" alt="All" width="68"> | **Quick source switch** — Cycle through **All → Wii → GC → CH → Emu → All**. GC is GameCube, CH is console channels and Emu is EmuNAND. **All** returns to your custom gamepad selection, so unchecked sources can still be hidden. |
+| 7 | ![Power symbol](../data/images/wiimote_poweroff.png) | **Power** — Open the shutdown choices. Choose Cancel to stay in GX Blue. |
+
+### Where did the toolbar go?
+
+In cover grid, carousel and channel grid, look **below the games**. The smaller row runs left to right through favorites, search, sort, sources, categories, lock and disc. The **view switch** is now between the clock and the source label. Press it to cycle **list → cover grid → carousel → channel grid → list**.
+
+### Other controls
+
+- **Game title** — Select a title to open its game screen. If Quick Boot is enabled, selection may launch it directly.
+- **Large cover on the left** — Opens the cover downloader or game information, depending on **GUI Settings → Cover Action**.
+- **Bar on the right** — Drag the bright handle or use the arrows to scroll. You can also use the directional pad.
+- **Game count**, if enabled — Select the count to export a list as TXT or CSV.
+- **Missing games?** Return the bottom source label to **All**, check the gamepad selection, then clear search, favorites and category filters.
+
 
 ## Installation and removal
 

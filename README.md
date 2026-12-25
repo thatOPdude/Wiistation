@@ -4,7 +4,7 @@
 
 **An animated game browser for the original Nintendo Wii**
 
-[Download GX Blue 1.1](https://github.com/thatOPdude/GX-Blue/releases/download/v1.1.0/GX-Blue-1.1.zip) · [Setup & help](docs/HELP.md) · [Build from source](docs/BUILD.md) · [Report a bug](https://github.com/thatOPdude/GX-Blue/issues/new/choose)
+[Download GX Blue 1.1](https://github.com/thatOPdude/GX-Blue/releases/download/v1.1.0/GX-Blue-1.1.zip) · [Icon guide](docs/HELP.md#icon-guide) � [Setup & help](docs/HELP.md#installation-and-removal) · [Build from source](docs/BUILD.md) · [Report a bug](https://github.com/thatOPdude/GX-Blue/issues/new/choose)
 
 ![GX Blue in Dolphin with an illustrated demo cover, six titles and moving cyan waves](docs/waves.webp)
 
