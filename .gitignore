@@ -1,0 +1,11 @@
+*.dol
+*.elf
+*.exe
+*.bat
+.vscode/
+build/
+gxblue/
+/HBC/meta.xml
+/source/themes/filelist.h
+/source/version.h
+/gxblue.zip

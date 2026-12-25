@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible issue in GX Blue
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GX Blue version
+      placeholder: "1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Console or Dolphin version, SD or USB, display ratio, view, controller and any external theme.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Where did you start and which buttons did you press?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include an optional cropped screenshot. Do not upload game files, keys, serial numbers or private configuration.
+    validations:
+      required: true

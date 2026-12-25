@@ -1,0 +1,45 @@
+name: Build GX Blue
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    paths-ignore:
+      - '**.md'
+      - '.devcontainer/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/FUNDING.yml'
+      - '.github/**/*.md'
+      - '.vscode/**'
+      - 'HBC/**'
+      - 'Languages/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - '.devcontainer/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/FUNDING.yml'
+      - '.github/**/*.md'
+      - '.vscode/**'
+      - 'HBC/**'
+      - 'Languages/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitppc:20250527
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Compile GX Blue
+        run: make release -j2
+
+      - name: Check package inputs
+        run: |
+          test -s boot.dol
+          test -s HBC/icon.png
+          grep -q '<name>GX Blue</name>' HBC/meta.xml
